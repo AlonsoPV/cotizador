@@ -1,0 +1,246 @@
+/* ===== WS COTIZADOR PRO - SHORTCODE OVERRIDES ===== */
+
+/* Asegurar compatibilidad con el diseño moderno */
+.wscp-shortcode-container {
+  --wscp-primary: var(--wscp-primary, #374151);
+  --wscp-primary-hover: var(--wscp-primary-hover, #4b5563);
+  --wscp-primary-light: var(--wscp-primary-light, #dbeafe);
+  --wscp-secondary: var(--wscp-secondary, #64748b);
+  --wscp-secondary-hover: var(--wscp-secondary-hover, #475569);
+  --wscp-accent: var(--wscp-accent, #0ea5e9);
+  --wscp-accent-hover: var(--wscp-accent-hover, #0284c7);
+  --wscp-success: var(--wscp-success, #059669);
+  --wscp-success-light: var(--wscp-success-light, #d1fae5);
+  --wscp-warning: var(--wscp-warning, #d97706);
+  --wscp-warning-light: var(--wscp-warning-light, #fef3c7);
+  --wscp-danger: var(--wscp-danger, #dc2626);
+  --wscp-danger-light: var(--wscp-danger-light, #fee2e2);
+  --wscp-info: var(--wscp-info, #0891b2);
+  --wscp-info-light: var(--wscp-info-light, #cffafe);
+  --wscp-text-primary: var(--wscp-text-primary, #0f172a);
+  --wscp-text-secondary: var(--wscp-text-secondary, #475569);
+  --wscp-text-muted: var(--wscp-text-muted, #64748b);
+  --wscp-text-light: var(--wscp-text-light, #94a3b8);
+  --wscp-bg-primary: var(--wscp-bg-primary, #ffffff);
+  --wscp-bg-secondary: var(--wscp-bg-secondary, #f8fafc);
+  --wscp-bg-tertiary: var(--wscp-bg-tertiary, #f1f5f9);
+  --wscp-bg-elevated: var(--wscp-bg-elevated, #ffffff);
+  --wscp-border-primary: var(--wscp-border-primary, #e2e8f0);
+  --wscp-border-secondary: var(--wscp-border-secondary, #cbd5e1);
+  --wscp-border-focus: var(--wscp-border-focus, #2563eb);
+  --wscp-shadow-sm: var(--wscp-shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  --wscp-shadow-md: var(--wscp-shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06));
+  --wscp-shadow-lg: var(--wscp-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05));
+  --wscp-shadow-xl: var(--wscp-shadow-xl, 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04));
+  --wscp-radius-sm: var(--wscp-radius-sm, 6px);
+  --wscp-radius-md: var(--wscp-radius-md, 8px);
+  --wscp-radius-lg: var(--wscp-radius-lg, 12px);
+  --wscp-radius-xl: var(--wscp-radius-xl, 16px);
+  --wscp-radius-2xl: var(--wscp-radius-2xl, 20px);
+  --wscp-space-xs: var(--wscp-space-xs, 4px);
+  --wscp-space-sm: var(--wscp-space-sm, 8px);
+  --wscp-space-md: var(--wscp-space-md, 16px);
+  --wscp-space-lg: var(--wscp-space-lg, 24px);
+  --wscp-space-xl: var(--wscp-space-xl, 32px);
+  --wscp-space-2xl: var(--wscp-space-2xl, 48px);
+  --wscp-transition-fast: var(--wscp-transition-fast, all 0.15s ease);
+  --wscp-transition-normal: var(--wscp-transition-normal, all 0.2s ease);
+  --wscp-transition-slow: var(--wscp-transition-slow, all 0.3s ease);
+  --wscp-font-family: var(--wscp-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+  --wscp-font-size-xs: var(--wscp-font-size-xs, 0.75rem);
+  --wscp-font-size-sm: var(--wscp-font-size-sm, 0.875rem);
+  --wscp-font-size-base: var(--wscp-font-size-base, 1rem);
+  --wscp-font-size-lg: var(--wscp-font-size-lg, 1.125rem);
+  --wscp-font-size-xl: var(--wscp-font-size-xl, 1.25rem);
+  --wscp-font-size-2xl: var(--wscp-font-size-2xl, 1.5rem);
+  --wscp-font-size-3xl: var(--wscp-font-size-3xl, 1.875rem);
+  --wscp-font-weight-normal: var(--wscp-font-weight-normal, 400);
+  --wscp-font-weight-medium: var(--wscp-font-weight-medium, 500);
+  --wscp-font-weight-semibold: var(--wscp-font-weight-semibold, 600);
+  --wscp-font-weight-bold: var(--wscp-font-weight-bold, 700);
+}
+
+/* Modo público específico */
+.wscp-shortcode-container[data-public="true"] .wscp-quote-name:readonly,
+.wscp-shortcode-container[data-public="true"] .wscp-quote-description:readonly {
+    background-color: var(--wscp-bg-secondary);
+    color: var(--wscp-text-muted);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Campos deshabilitados en modo público */
+.wscp-shortcode-container[data-public="true"] input:disabled,
+.wscp-shortcode-container[data-public="true"] select:disabled,
+.wscp-shortcode-container[data-public="true"] textarea:disabled {
+    background-color: var(--wscp-bg-light);
+    color: var(--wscp-text-light);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Botones deshabilitados en modo público */
+.wscp-shortcode-container[data-public="true"] .wscp-btn:disabled {
+    background-color: var(--wscp-secondary);
+    color: var(--wscp-text-light);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Estilos específicos para data-wscp-click */
+[data-wscp-click] {
+    cursor: pointer;
+}
+
+[data-wscp-click]:hover {
+    opacity: 0.8;
+}
+
+/* Mejoras de accesibilidad */
+.wscp-shortcode-container:focus-within {
+    outline: 2px solid var(--wscp-primary);
+    outline-offset: 2px;
+}
+
+/* Animaciones suaves para transiciones */
+.wscp-shortcode-container * {
+    transition: var(--wscp-transition);
+}
+
+/* Responsive para shortcode */
+@media (max-width: 768px) {
+    .wscp-shortcode-container {
+        margin: 10px 0;
+        border-radius: 8px;
+    }
+    
+    .wscp-shortcode-container .wscp-header {
+        padding: 15px;
+    }
+    
+    .wscp-shortcode-container .wscp-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .wscp-shortcode-container .wscp-tab {
+        margin-bottom: 5px;
+    }
+}
+
+/* Estilos específicos para temas */
+.wscp-shortcode-container[data-theme="minimal"] {
+    border: none;
+    box-shadow: none;
+}
+
+.wscp-shortcode-container[data-theme="modern"] {
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+/* Estados de carga */
+.wscp-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.wscp-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--wscp-border);
+    border-top: 4px solid var(--wscp-primary);
+    border-radius: 50%;
+    animation: wscp-spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes wscp-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Mejoras de contraste para accesibilidad */
+.wscp-shortcode-container[data-public="true"] {
+    filter: contrast(1.1);
+}
+
+/* Estilos para elementos dinámicos */
+.wscp-item-row {
+    transition: all 0.2s ease;
+}
+
+.wscp-item-row:hover {
+    background-color: var(--wscp-bg-light);
+}
+
+/* Mejoras de alineación para la tabla */
+.wscp-items-table {
+    table-layout: fixed; /* Para controlar mejor el ancho de las columnas */
+}
+
+.wscp-items-table td {
+    vertical-align: middle !important;
+}
+
+/* Asegurar que los elementos de total se alineen perfectamente */
+.wscp-items-table .js-total,
+.wscp-items-table .js-line-total {
+    line-height: 1;
+    font-size: var(--wscp-font-size-sm);
+}
+
+/* Mejorar la alineación de los inputs */
+.wscp-items-table input {
+    vertical-align: middle;
+    line-height: 1.2;
+}
+
+/* Estilos específicos para los botones de acción en tabla */
+.wscp-actions-cell .wscp-action-btn {
+    margin: 1px 0; /* Pequeño margen vertical entre botones */
+}
+
+/* Estilos para modales en shortcode */
+.wscp-modal {
+    z-index: 999999;
+}
+
+.wscp-modal-backdrop {
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Estilos para exportación */
+.wscp-export-section {
+    border-top: 1px solid var(--wscp-border);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+/* Estilos para variables guardadas */
+.wscp-variable-item {
+    border: 1px solid var(--wscp-border);
+    border-radius: var(--wscp-radius-sm);
+    padding: 10px;
+    margin-bottom: 10px;
+    background: var(--wscp-bg);
+}
+
+.wscp-variable-item:hover {
+    border-color: var(--wscp-primary);
+    box-shadow: var(--wscp-shadow);
+}
+
+/* Estilos para historial */
+.wscp-history-item {
+    border-left: 3px solid var(--wscp-primary);
+    padding-left: 15px;
+    margin-bottom: 15px;
+}
+
+.wscp-history-item:hover {
+    background-color: var(--wscp-bg-light);
+}

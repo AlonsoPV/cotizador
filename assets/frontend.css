@@ -1,0 +1,1864 @@
+/* ===== WS COTIZADOR PRO - FRONTEND STYLES ===== */
+
+/* Importar estilos completos del admin */
+@import url('admin.css');
+
+/* Variables CSS específicas para frontend */
+:root {
+  --wscp-primary: #374151;
+  --wscp-primary-hover: #1f2937;
+  --wscp-secondary: #f3f4f6;
+  --wscp-secondary-hover: #e5e7eb;
+  --wscp-success: #4b5563;
+  --wscp-warning: #6b7280;
+  --wscp-danger: #374151;
+  --wscp-text: #111827;
+  --wscp-text-light: #6b7280;
+  --wscp-border: #d1d5db;
+  --wscp-border-light: #e5e7eb;
+  --wscp-bg: #ffffff;
+  --wscp-bg-light: #f9fafb;
+  --wscp-shadow: 0 1px 2px rgba(0,0,0,.04);
+  --wscp-shadow-hover: 0 4px 10px rgba(0,0,0,.08);
+  --wscp-radius: 12px;
+  --wscp-radius-sm: 8px;
+  --wscp-transition: all 0.2s ease;
+}
+
+/* Asegurar que las variables estén disponibles incluso si admin.css no se carga */
+.wscp-shortcode-container {
+  --wscp-primary: var(--wscp-primary, #374151);
+  --wscp-primary-hover: var(--wscp-primary-hover, #1f2937);
+  --wscp-secondary: var(--wscp-secondary, #f3f4f6);
+  --wscp-secondary-hover: var(--wscp-secondary-hover, #e5e7eb);
+  --wscp-success: var(--wscp-success, #4b5563);
+  --wscp-warning: var(--wscp-warning, #6b7280);
+  --wscp-danger: var(--wscp-danger, #374151);
+  --wscp-text: var(--wscp-text, #111827);
+  --wscp-text-light: var(--wscp-text-light, #6b7280);
+  --wscp-border: var(--wscp-border, #d1d5db);
+  --wscp-border-light: var(--wscp-border-light, #e5e7eb);
+  --wscp-bg: var(--wscp-bg, #ffffff);
+  --wscp-bg-light: var(--wscp-bg-light, #f9fafb);
+  --wscp-shadow: var(--wscp-shadow, 0 1px 2px rgba(0,0,0,.04));
+  --wscp-shadow-hover: var(--wscp-shadow-hover, 0 4px 10px rgba(0,0,0,.08));
+  --wscp-radius: var(--wscp-radius, 12px);
+  --wscp-radius-sm: var(--wscp-radius-sm, 8px);
+  --wscp-transition: var(--wscp-transition, all 0.2s ease);
+}
+
+/* ===== SHORTCODE SPECIFIC STYLES ===== */
+
+/* Estilos para pestañas en frontend */
+.wscp-tab {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-right: 4px;
+  background: var(--wscp-secondary);
+  border: 1px solid var(--wscp-border);
+  border-bottom: none;
+  border-radius: var(--wscp-radius-sm) var(--wscp-radius-sm) 0 0;
+  color: var(--wscp-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--wscp-transition);
+  cursor: pointer;
+}
+
+.wscp-tab:hover {
+  background: var(--wscp-secondary-hover);
+  color: var(--wscp-primary);
+  text-decoration: none;
+}
+
+.wscp-tab.is-active,
+.wscp-tab.nav-tab-active {
+  background: var(--wscp-bg);
+  color: var(--wscp-primary);
+  border-color: var(--wscp-primary);
+  font-weight: 600;
+  box-shadow: 0 -2px 0 0 var(--wscp-primary);
+}
+
+.wscp-tab.is-active:hover,
+.wscp-tab.nav-tab-active:hover {
+  background: var(--wscp-bg);
+  color: var(--wscp-primary);
+}
+
+/* Contenedor de pestañas */
+.nav-tab-wrapper.wscp-tabs {
+  border-bottom: 1px solid var(--wscp-border);
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+/* Responsive para pestañas */
+@media (max-width: 768px) {
+  .wscp-tab {
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-right: 2px;
+  }
+  
+  .nav-tab-wrapper.wscp-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+.wscp-shortcode-container {
+  margin: 20px 0;
+  border: 1px solid var(--wscp-border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  background: var(--wscp-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  position: relative;
+  max-width: 1200px;
+}
+
+/* Mejoras para el modo público */
+.wscp-shortcode-container[data-public="true"] {
+  border: 2px solid var(--wscp-primary);
+  box-shadow: 0 4px 8px rgba(34, 113, 177, 0.2);
+}
+
+.wscp-shortcode-container[data-public="true"] .wscp-header {
+  background: linear-gradient(135deg, var(--wscp-primary) 0%, var(--wscp-primary-hover) 100%);
+  color: white;
+}
+
+.wscp-shortcode-container[data-public="true"] .wscp-quote-info {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--wscp-text);
+}
+
+.wscp-shortcode-container[data-public="true"] .nav-tab {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.wscp-shortcode-container[data-public="true"] .nav-tab:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wscp-shortcode-container[data-public="true"] .nav-tab-active {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  border-bottom-color: white;
+}
+
+/* Aplicar estilos del admin.css al shortcode */
+.wscp-shortcode-container .wscp-container {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  color: var(--wscp-text);
+  background: var(--wscp-bg-light);
+  min-height: auto;
+  padding: 0;
+}
+
+.wscp-shortcode-container .wscp-header {
+  background: var(--wscp-bg);
+  border-radius: 0;
+  padding: 24px;
+  margin-bottom: 0;
+  box-shadow: var(--wscp-shadow);
+  border: 1px solid var(--wscp-border-light);
+}
+
+.wscp-shortcode-container .wscp-quote-info {
+  margin-bottom: 24px;
+}
+
+.wscp-shortcode-container .wscp-quote-name-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wscp-shortcode-container .wscp-quote-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--wscp-primary);
+  border: 2px solid transparent;
+  border-radius: var(--wscp-radius-sm);
+  padding: 8px 12px;
+  background: transparent;
+  transition: var(--wscp-transition);
+  flex: 1;
+  max-width: 400px;
+}
+
+.wscp-shortcode-container .wscp-quote-name:focus {
+  outline: none;
+  border-color: var(--wscp-primary);
+  background: var(--wscp-bg);
+  box-shadow: 0 0 0 1px var(--wscp-primary);
+}
+
+.wscp-shortcode-container .wscp-quote-version {
+  background: var(--wscp-secondary);
+  color: var(--wscp-text-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wscp-shortcode-container .wscp-quote-description {
+  width: 100%;
+  min-height: 60px;
+  border: 1px solid var(--wscp-border-light);
+  border-radius: var(--wscp-radius-sm);
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: var(--wscp-transition);
+  background: var(--wscp-bg);
+}
+
+.wscp-shortcode-container .wscp-quote-description:focus {
+  outline: none;
+  border-color: var(--wscp-primary);
+  box-shadow: 0 0 0 1px var(--wscp-primary);
+}
+
+/* Sistema de pestañas del shortcode */
+.wscp-shortcode-container .wscp-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--wscp-secondary);
+  border-radius: var(--wscp-radius);
+  padding: 4px;
+  border: 1px solid var(--wscp-border-light);
+}
+
+.wscp-shortcode-container .nav-tab {
+  flex: 1;
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  border-radius: var(--wscp-radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--wscp-text-light);
+  cursor: pointer;
+  transition: var(--wscp-transition);
+  text-align: center;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.wscp-shortcode-container .nav-tab:hover {
+  background: var(--wscp-bg);
+  color: var(--wscp-text);
+}
+
+.wscp-shortcode-container .nav-tab-active {
+  background: var(--wscp-primary);
+  color: white;
+  box-shadow: var(--wscp-shadow);
+}
+
+/* Contenido del shortcode */
+.wscp-shortcode-container .wscp-content {
+  padding: 24px;
+  min-height: 400px;
+  background: var(--wscp-bg);
+}
+
+/* Loading y spinner */
+.wscp-shortcode-container .wscp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: var(--wscp-bg-light);
+  color: var(--wscp-text-light);
+}
+
+.wscp-shortcode-container .wscp-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--wscp-border-light);
+  border-top: 4px solid var(--wscp-primary);
+  border-radius: 50%;
+  animation: wscp-spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes wscp-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Tarjetas del shortcode */
+.wscp-shortcode-container .wscp-card {
+  background: var(--wscp-bg);
+  border-radius: var(--wscp-radius);
+  padding: 24px;
+  box-shadow: var(--wscp-shadow);
+  border: 1px solid var(--wscp-border-light);
+  margin-bottom: 24px;
+}
+
+.wscp-shortcode-container .wscp-card h3 {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--wscp-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wscp-shortcode-container .wscp-card h4 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--wscp-text);
+}
+
+/* Botones del shortcode */
+.wscp-shortcode-container .wscp-btn {
+  background: var(--wscp-primary);
+  color: white;
+  border: none;
+  border-radius: var(--wscp-radius-sm);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--wscp-transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+
+.wscp-shortcode-container .wscp-btn:hover {
+  background: var(--wscp-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--wscp-shadow-hover);
+}
+
+.wscp-shortcode-container .wscp-btn.secondary {
+  background: var(--wscp-secondary);
+  color: var(--wscp-text);
+}
+
+.wscp-shortcode-container .wscp-btn.secondary:hover {
+  background: var(--wscp-secondary-hover);
+}
+
+.wscp-shortcode-container .wscp-btn.danger {
+  background: var(--wscp-danger);
+  color: white;
+  padding: 4px 8px;
+  min-height: auto;
+  font-size: 16px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+
+.wscp-shortcode-container .wscp-btn.danger:hover {
+  background: #b32d2e;
+  transform: scale(1.1);
+}
+
+/* Parámetros del shortcode */
+.wscp-shortcode-container .wscp-params table {
+  width: 100%;
+}
+
+.wscp-shortcode-container .wscp-params td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--wscp-border-light);
+}
+
+.wscp-shortcode-container .wscp-params td:first-child {
+  font-weight: 500;
+  color: var(--wscp-text);
+}
+
+.wscp-shortcode-container .wscp-params input,
+.wscp-shortcode-container .wscp-params select {
+  width: 100%;
+  border: 1px solid var(--wscp-border-light);
+  border-radius: var(--wscp-radius-sm);
+  padding: 6px 8px;
+  font-size: 13px;
+  transition: var(--wscp-transition);
+}
+
+.wscp-shortcode-container .wscp-params input:focus,
+.wscp-shortcode-container .wscp-params select:focus {
+  outline: none;
+  border-color: var(--wscp-primary);
+  box-shadow: 0 0 0 1px var(--wscp-primary);
+}
+
+/* Totales del shortcode */
+.wscp-shortcode-container .wscp-totals table {
+  width: 100%;
+}
+
+.wscp-shortcode-container .wscp-totals td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--wscp-border-light);
+}
+
+.wscp-shortcode-container .wscp-totals .wscp-total-row {
+  border-top: 2px solid var(--wscp-primary);
+  border-bottom: 2px solid var(--wscp-primary);
+  background: var(--wscp-bg-light);
+}
+
+.wscp-shortcode-container .wscp-totals .wscp-total-row td {
+  font-weight: 600;
+  color: var(--wscp-primary);
+  padding: 12px 0;
+}
+
+.wscp-shortcode-container .wscp-totals td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Cargos estándar del shortcode */
+.wscp-shortcode-container .wscp-standard-charges {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-left: 4px solid var(--wscp-primary);
+  padding: 20px;
+  border-radius: var(--wscp-radius);
+}
+
+.wscp-shortcode-container .wscp-standard-charges h4 {
+  color: var(--wscp-primary);
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.wscp-shortcode-container .wscp-standard-charges .wscp-btn {
+  font-size: 12px;
+  padding: 6px 12px;
+  min-height: 32px;
+}
+
+/* Condiciones de pago del shortcode */
+.wscp-shortcode-container .wscp-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wscp-shortcode-container .wscp-term-item {
+  border: 2px solid var(--wscp-border-light);
+  border-radius: var(--wscp-radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: var(--wscp-transition);
+  background: var(--wscp-bg);
+}
+
+.wscp-shortcode-container .wscp-term-item:hover {
+  border-color: var(--wscp-primary);
+  box-shadow: var(--wscp-shadow);
+}
+
+.wscp-shortcode-container .wscp-term-item.is-selected {
+  border-color: var(--wscp-primary);
+  background: linear-gradient(135deg, #f0f7ff 0%, #e6f3ff 100%);
+  box-shadow: 0 0 0 1px var(--wscp-primary);
+}
+
+.wscp-shortcode-container .wscp-term-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.wscp-shortcode-container .wscp-term-name {
+  font-weight: 600;
+  color: var(--wscp-text);
+}
+
+.wscp-shortcode-container .wscp-term-total {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--wscp-primary);
+}
+
+.wscp-shortcode-container .wscp-term-details {
+  margin-bottom: 12px;
+}
+
+.wscp-shortcode-container .wscp-discount {
+  color: var(--wscp-success);
+  font-weight: 500;
+}
+
+.wscp-shortcode-container .wscp-extra {
+  color: var(--wscp-warning);
+  font-weight: 500;
+}
+
+.wscp-shortcode-container .wscp-list {
+  color: var(--wscp-text-light);
+  font-style: italic;
+}
+
+/* Tabla de ítems del shortcode */
+.wscp-shortcode-container .wscp-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.wscp-shortcode-container .wscp-items-table th {
+  background: var(--wscp-bg-light);
+  padding: 12px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--wscp-text);
+  border-bottom: 2px solid var(--wscp-border-light);
+}
+
+.wscp-shortcode-container .wscp-items-table td {
+  padding: 8px;
+  border-bottom: 1px solid var(--wscp-border-light);
+  vertical-align: middle;
+}
+
+.wscp-shortcode-container .wscp-items-table input {
+  width: 100%;
+  border: 1px solid var(--wscp-border-light);
+  border-radius: var(--wscp-radius-sm);
+  padding: 6px 8px;
+  font-size: 13px;
+  transition: var(--wscp-transition);
+}
+
+.wscp-shortcode-container .wscp-items-table input:focus {
+  outline: none;
+  border-color: var(--wscp-primary);
+  box-shadow: 0 0 0 1px var(--wscp-primary);
+}
+
+.wscp-shortcode-container .wscp-items-table .wscp-total {
+  font-weight: 600;
+  color: var(--wscp-primary);
+  text-align: right;
+}
+
+/* Variables guardadas del shortcode */
+.wscp-shortcode-container .wscp-saved-variables {
+  background: var(--wscp-bg-light);
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid var(--wscp-border-light);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.wscp-shortcode-container .wscp-variable-item {
+  background: var(--wscp-bg);
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--wscp-border-light);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--wscp-transition);
+}
+
+.wscp-shortcode-container .wscp-variable-item:hover {
+  background: #e3f2fd;
+  border-color: var(--wscp-primary);
+  transform: translateY(-1px);
+}
+
+.wscp-shortcode-container .wscp-variable-info {
+  margin-bottom: 10px;
+}
+
+.wscp-shortcode-container .wscp-variable-info h4 {
+  margin: 0 0 5px 0;
+  color: var(--wscp-primary);
+  font-size: 14px;
+}
+
+.wscp-shortcode-container .wscp-variable-concept {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.wscp-shortcode-container .wscp-variable-details {
+  margin: 5px 0;
+  font-size: 12px;
+  color: var(--wscp-text-light);
+}
+
+.wscp-shortcode-container .wscp-variable-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.wscp-shortcode-container .wscp-variables-hint {
+  color: var(--wscp-text-light);
+  font-style: italic;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+/* Notificaciones del shortcode */
+.wscp-shortcode-container .wscp-notification {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  background: var(--wscp-bg);
+  border: 1px solid var(--wscp-border-light);
+  border-radius: var(--wscp-radius);
+  padding: 16px 20px;
+  box-shadow: var(--wscp-shadow-hover);
+  z-index: 9999;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  animation: slideInRight 0.3s ease;
+}
+
+.wscp-shortcode-container .wscp-notification-success {
+  border-left: 4px solid var(--wscp-success);
+}
+
+.wscp-shortcode-container .wscp-notification-info {
+  border-left: 4px solid var(--wscp-primary);
+}
+
+.wscp-shortcode-container .wscp-notification-warning {
+  border-left: 4px solid var(--wscp-warning);
+}
+
+.wscp-shortcode-container .wscp-notification-danger {
+  border-left: 4px solid var(--wscp-danger);
+}
+
+.wscp-shortcode-container .wscp-notification-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--wscp-text-light);
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--wscp-transition);
+}
+
+.wscp-shortcode-container .wscp-notification-close:hover {
+  background: var(--wscp-secondary);
+  color: var(--wscp-text);
+}
+
+/* Animaciones del shortcode */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ===== COMPREHENSIVE RESPONSIVE DESIGN FOR FRONTEND ===== */
+
+/* ===== LARGE DESKTOP (1400px+) ===== */
+@media (min-width: 1400px) {
+  .wscp-shortcode-container {
+    max-width: 1400px;
+    margin: 20px auto;
+  }
+  
+  .wscp-shortcode-container .wscp-content {
+    grid-template-columns: 1fr 450px;
+    gap: 32px;
+  }
+}
+
+/* ===== DESKTOP (1200px - 1399px) ===== */
+@media (max-width: 1399px) and (min-width: 1200px) {
+  .wscp-shortcode-container {
+    max-width: 1200px;
+    margin: 20px auto;
+  }
+  
+  .wscp-shortcode-container .wscp-content {
+    grid-template-columns: 1fr 400px;
+    gap: 28px;
+  }
+}
+
+/* ===== LAPTOP (992px - 1199px) ===== */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .wscp-shortcode-container {
+    margin: 18px auto;
+    padding: 18px;
+  }
+  
+  .wscp-shortcode-container .wscp-content {
+    grid-template-columns: 1fr 350px;
+    gap: 24px;
+  }
+  
+  .wscp-shortcode-container .wscp-header {
+    padding: 22px;
+  }
+  
+  .wscp-shortcode-container .wscp-card {
+    padding: 22px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-name {
+    font-size: 22px;
+  }
+  
+  .wscp-shortcode-container .nav-tab {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+}
+
+/* ===== TABLET LANDSCAPE (768px - 991px) ===== */
+@media (max-width: 991px) and (min-width: 768px) {
+  .wscp-shortcode-container {
+    margin: 16px auto;
+    padding: 16px;
+  }
+  
+  .wscp-shortcode-container .wscp-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .wscp-shortcode-container .wscp-header {
+    padding: 20px;
+  }
+  
+  .wscp-shortcode-container .wscp-card {
+    padding: 20px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-name-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-name {
+    max-width: none;
+    font-size: 20px;
+  }
+  
+  .wscp-shortcode-container .wscp-tabs {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .wscp-shortcode-container .nav-tab {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 16px;
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+/* ===== TABLET PORTRAIT (576px - 767px) ===== */
+@media (max-width: 767px) and (min-width: 576px) {
+  .wscp-shortcode-container {
+    margin: 14px auto;
+    padding: 14px;
+  }
+  
+  .wscp-shortcode-container .wscp-header {
+    padding: 18px;
+  }
+  
+  .wscp-shortcode-container .wscp-card {
+    padding: 18px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-name {
+    font-size: 18px;
+    padding: 10px 14px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-description {
+    min-height: 70px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  
+  .wscp-shortcode-container .wscp-tabs {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .wscp-shortcode-container .nav-tab {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    min-height: 48px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table {
+    font-size: 13px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table th,
+  .wscp-shortcode-container .wscp-items-table td {
+    padding: 10px 8px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table input {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  
+  .wscp-shortcode-container .wscp-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+}
+
+/* ===== MOBILE LARGE (480px - 575px) ===== */
+@media (max-width: 575px) and (min-width: 480px) {
+  .wscp-shortcode-container {
+    margin: 12px auto;
+    padding: 12px;
+  }
+  
+  .wscp-shortcode-container .wscp-header {
+    padding: 16px;
+  }
+  
+  .wscp-shortcode-container .wscp-card {
+    padding: 16px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-name {
+    font-size: 16px;
+    padding: 8px 12px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-description {
+    min-height: 60px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .wscp-shortcode-container .nav-tab {
+    padding: 10px 14px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table {
+    font-size: 12px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table th,
+  .wscp-shortcode-container .wscp-items-table td {
+    padding: 8px 6px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table input {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  
+  .wscp-shortcode-container .wscp-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+}
+
+/* ===== MOBILE SMALL (320px - 479px) ===== */
+@media (max-width: 479px) {
+  .wscp-shortcode-container {
+    margin: 10px auto;
+    padding: 10px;
+  }
+  
+  .wscp-shortcode-container .wscp-header {
+    padding: 14px;
+  }
+  
+  .wscp-shortcode-container .wscp-card {
+    padding: 14px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-name {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  
+  .wscp-shortcode-container .wscp-quote-description {
+    min-height: 50px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  
+  .wscp-shortcode-container .nav-tab {
+    padding: 8px 12px;
+    font-size: 12px;
+    min-height: 40px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table {
+    font-size: 11px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table th,
+  .wscp-shortcode-container .wscp-items-table td {
+    padding: 6px 4px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table input {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  
+  .wscp-shortcode-container .wscp-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+  
+  .wscp-shortcode-container .wscp-notification {
+    top: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: none;
+    padding: 12px 16px;
+  }
+}
+
+/* ===== RESPONSIVE TABLES ===== */
+@media (max-width: 768px) {
+  .wscp-shortcode-container .wscp-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0;
+    border-radius: var(--wscp-radius-sm);
+    box-shadow: var(--wscp-shadow);
+  }
+  
+  .wscp-shortcode-container .wscp-items-table {
+    min-width: 600px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table th,
+  .wscp-shortcode-container .wscp-items-table td {
+    white-space: nowrap;
+  }
+}
+
+/* ===== RESPONSIVE BUTTONS ===== */
+@media (max-width: 768px) {
+  .wscp-shortcode-container .wscp-btn {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  
+  .wscp-shortcode-container .wscp-btn:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* ===== TOUCH FRIENDLY IMPROVEMENTS ===== */
+@media (max-width: 768px) {
+  .wscp-shortcode-container .wscp-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .wscp-shortcode-container .nav-tab,
+  .wscp-shortcode-container .wscp-btn {
+    min-height: 44px;
+  }
+  
+  .wscp-shortcode-container .wscp-items-table input {
+    min-height: 40px;
+  }
+}
+
+/* Estados de carga y hover del shortcode */
+.wscp-shortcode-container .wscp-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wscp-shortcode-container .wscp-btn:disabled:hover {
+  background: var(--wscp-primary);
+  transform: none;
+  box-shadow: var(--wscp-shadow);
+}
+
+/* Mejoras visuales adicionales del shortcode */
+.wscp-shortcode-container .wscp-card:hover {
+  box-shadow: var(--wscp-shadow-hover);
+  transform: translateY(-1px);
+  transition: var(--wscp-transition);
+}
+
+/* Temas adicionales del shortcode */
+.wscp-shortcode-container.wscp-theme-modern {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.wscp-shortcode-container.wscp-theme-minimal {
+  border: 1px solid #e0e0e0;
+  box-shadow: none;
+}
+
+/* ===== RESPONSIVIDAD GENERAL DEL PLUGIN ===== */
+
+/* ===== CONTENEDOR PRINCIPAL RESPONSIVO ===== */
+.wscp-shortcode-container {
+  max-width: 100% !important;
+  margin: 20px auto !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-shortcode-container {
+    padding: 15px !important;
+    margin: 15px auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-shortcode-container {
+    padding: 10px !important;
+    margin: 10px auto !important;
+  }
+}
+
+/* ===== TABLAS RESPONSIVAS ===== */
+.wscp-table-container {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  margin: 20px 0 !important;
+}
+
+.wscp-table-container table {
+  min-width: 600px !important;
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-table-container {
+    margin: 15px 0 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .wscp-table-container table {
+    min-width: 500px !important;
+    font-size: 14px !important;
+  }
+  
+  .wscp-table-container th,
+  .wscp-table-container td {
+    padding: 8px 12px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-table-container {
+    margin: 10px 0 !important;
+  }
+  
+  .wscp-table-container table {
+    min-width: 400px !important;
+    font-size: 13px !important;
+  }
+  
+  .wscp-table-container th,
+  .wscp-table-container td {
+    padding: 6px 8px !important;
+  }
+}
+
+/* ===== FORMULARIOS RESPONSIVOS ===== */
+.wscp-form-group {
+  margin-bottom: 20px !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-form-group {
+    margin-bottom: 15px !important;
+  }
+}
+
+.wscp-form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-form-row {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+    margin-bottom: 15px !important;
+  }
+}
+
+/* ===== BOTONES RESPONSIVOS ===== */
+.wscp-btn {
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-btn {
+    padding: 14px 20px !important;
+    font-size: 16px !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin-bottom: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-btn {
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* ===== INPUTS RESPONSIVOS ===== */
+.wscp-input,
+.wscp-select,
+.wscp-textarea {
+  width: 100% !important;
+  padding: 12px 16px !important;
+  border: 2px solid var(--wscp-border-light) !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-family: inherit !important;
+  transition: all 0.2s ease !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-input,
+  .wscp-select,
+  .wscp-textarea {
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    border-radius: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-input,
+  .wscp-select,
+  .wscp-textarea {
+    padding: 12px 14px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* ===== GRID RESPONSIVO ===== */
+.wscp-grid {
+  display: grid !important;
+  gap: 20px !important;
+  margin: 20px 0 !important;
+}
+
+.wscp-grid-2 {
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.wscp-grid-3 {
+  grid-template-columns: 1fr 1fr 1fr !important;
+}
+
+.wscp-grid-4 {
+  grid-template-columns: 1fr 1fr 1fr 1fr !important;
+}
+
+@media (max-width: 1024px) {
+  .wscp-grid-4 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .wscp-grid,
+  .wscp-grid-2,
+  .wscp-grid-3,
+  .wscp-grid-4 {
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+    margin: 15px 0 !important;
+  }
+}
+
+/* ===== CARD RESPONSIVO ===== */
+.wscp-card {
+  background: var(--wscp-bg) !important;
+  border: 1px solid var(--wscp-border-light) !important;
+  border-radius: var(--wscp-radius) !important;
+  padding: 20px !important;
+  box-shadow: var(--wscp-shadow) !important;
+  transition: var(--wscp-transition) !important;
+  margin-bottom: 20px !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-card {
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    border-radius: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-card {
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* ===== HEADER RESPONSIVO ===== */
+.wscp-header {
+  text-align: center !important;
+  margin-bottom: 30px !important;
+  padding: 20px !important;
+  background: linear-gradient(135deg, var(--wscp-primary) 0%, var(--wscp-primary-hover) 100%) !important;
+  color: white !important;
+  border-radius: var(--wscp-radius) !important;
+}
+
+@media (max-width: 768px) {
+  .wscp-header {
+    margin-bottom: 20px !important;
+    padding: 15px !important;
+    border-radius: 10px !important;
+  }
+  
+  .wscp-header h1 {
+    font-size: 24px !important;
+  }
+  
+  .wscp-header h2 {
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-header {
+    margin-bottom: 15px !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+  }
+  
+  .wscp-header h1 {
+    font-size: 20px !important;
+  }
+  
+  .wscp-header h2 {
+    font-size: 18px !important;
+  }
+}
+
+/* ===== UTILIDADES RESPONSIVAS ===== */
+@media (max-width: 768px) {
+  .wscp-hidden-mobile {
+    display: none !important;
+  }
+  
+  .wscp-text-center-mobile {
+    text-align: center !important;
+  }
+  
+  .wscp-full-width-mobile {
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .wscp-hidden-desktop {
+    display: none !important;
+  }
+}
+
+/* ===== SCROLL SUAVE ===== */
+.wscp-smooth-scroll {
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* ===== TOUCH FRIENDLY ===== */
+@media (max-width: 768px) {
+  .wscp-touch-target {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* ===== ESTILOS PARA PREVISUALIZACIÓN PDF ===== */
+
+/* Contenedor de previsualización PDF */
+.wscp-preview-container.wscp-pdf-preview-container {
+  background: var(--wscp-bg);
+  border-radius: var(--wscp-radius);
+  overflow: hidden;
+  box-shadow: var(--wscp-shadow);
+  border: 1px solid var(--wscp-border-light);
+  margin: 20px 0;
+  min-height: 600px;
+}
+
+/* Header de previsualización PDF */
+.wscp-preview-header {
+  background: linear-gradient(135deg, var(--wscp-primary) 0%, var(--wscp-primary-hover) 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.wscp-preview-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wscp-preview-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wscp-preview-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wscp-preview-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.wscp-preview-btn:active {
+  transform: translateY(0);
+}
+
+/* Contenido de previsualización */
+.wscp-preview-content {
+  position: relative;
+  min-height: 500px;
+}
+
+/* Spinner de carga */
+.wscp-preview-loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 20px;
+}
+
+.wscp-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--wscp-border-light);
+  border-top: 4px solid var(--wscp-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Contenedor del visor PDF */
+.wscp-pdf-viewer-container {
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Toolbar del PDF */
+.wscp-pdf-toolbar {
+  background: #f8f9fa;
+  border-bottom: 1px solid var(--wscp-border-light);
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wscp-pdf-btn {
+  background: var(--wscp-bg);
+  border: 1px solid var(--wscp-border-light);
+  color: var(--wscp-text);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wscp-pdf-btn:hover {
+  background: var(--wscp-primary);
+  color: white;
+  border-color: var(--wscp-primary);
+}
+
+.wscp-pdf-info {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--wscp-text-light);
+  font-style: italic;
+}
+
+/* Contenido del PDF */
+.wscp-pdf-content {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.wscp-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+}
+
+/* Mensaje de error */
+.wscp-preview-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  padding: 40px;
+  gap: 20px;
+}
+
+.wscp-error-icon {
+  font-size: 48px;
+  opacity: 0.6;
+}
+
+.wscp-preview-error h4 {
+  color: var(--wscp-danger);
+  margin: 0;
+  font-size: 18px;
+}
+
+.wscp-error-message {
+  color: var(--wscp-text-light);
+  margin: 0;
+  max-width: 400px;
+}
+
+.wscp-retry-btn {
+  background: var(--wscp-primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wscp-retry-btn:hover {
+  background: var(--wscp-primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Nota informativa */
+.wscp-preview-notice {
+  background: #e3f2fd;
+  border: 1px solid #bbdefb;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #1976d2;
+}
+
+.wscp-preview-notice-icon {
+  font-size: 16px;
+}
+
+/* Responsive para vista previa PDF */
+@media (max-width: 768px) {
+  .wscp-preview-container.wscp-pdf-preview-container {
+    margin: 15px 0;
+    min-height: 500px;
+  }
+  
+  .wscp-preview-header {
+    padding: 15px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .wscp-preview-title {
+    font-size: 16px;
+    justify-content: center;
+  }
+  
+  .wscp-preview-actions {
+    justify-content: center;
+  }
+  
+  .wscp-preview-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  
+  .wscp-pdf-viewer-container {
+    height: 500px;
+  }
+  
+  .wscp-pdf-toolbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  
+  .wscp-pdf-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  
+  .wscp-preview-loading-spinner {
+    min-height: 300px;
+  }
+  
+  .wscp-preview-error {
+    min-height: 300px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wscp-preview-container.wscp-pdf-preview-container {
+    margin: 10px 0;
+    min-height: 400px;
+  }
+  
+  .wscp-preview-header {
+    padding: 12px;
+  }
+  
+  .wscp-preview-title {
+    font-size: 15px;
+  }
+  
+  .wscp-preview-btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  
+  .wscp-pdf-viewer-container {
+    height: 400px;
+  }
+  
+  .wscp-pdf-toolbar {
+    padding: 6px 10px;
+  }
+  
+  .wscp-pdf-btn {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+  
+  .wscp-pdf-info {
+    display: none;
+  }
+}
+
+/* Header de previsualización */
+.wscp-preview-header {
+  background: linear-gradient(135deg, var(--wscp-primary) 0%, var(--wscp-primary-hover) 100%);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wscp-preview-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wscp-preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.wscp-preview-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--wscp-radius-sm);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--wscp-transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wscp-preview-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Contenido de previsualización */
+.wscp-preview-content {
+  position: relative;
+  min-height: 400px;
+}
+
+/* Iframe para mostrar la previsualización */
+.wscp-preview-iframe {
+  width: 100%;
+  height: 600px;
+  border: none;
+  background: white;
+}
+
+/* Loading de previsualización */
+.wscp-preview-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: var(--wscp-bg-light);
+  color: var(--wscp-text-light);
+  min-height: 400px;
+}
+
+.wscp-preview-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--wscp-border-light);
+  border-top: 4px solid var(--wscp-primary);
+  border-radius: 50%;
+  animation: wscp-spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+/* Error de previsualización */
+.wscp-preview-error {
+  background: #ffebee;
+  border: 1px solid #ffcdd2;
+  border-radius: var(--wscp-radius-sm);
+  padding: 20px;
+  margin: 20px;
+  color: #c62828;
+  text-align: center;
+}
+
+.wscp-preview-error-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.wscp-preview-error-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.wscp-preview-error-message {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Botón de actualizar previsualización */
+.wscp-refresh-preview {
+  background: var(--wscp-primary);
+  color: white;
+  border: none;
+  border-radius: var(--wscp-radius-sm);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--wscp-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px;
+}
+
+.wscp-refresh-preview:hover {
+  background: var(--wscp-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--wscp-shadow);
+}
+
+.wscp-refresh-preview:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Nota de previsualización */
+.wscp-preview-notice {
+  background: #e3f2fd;
+  border: 1px solid #2196f3;
+  border-radius: var(--wscp-radius-sm);
+  padding: 12px 16px;
+  margin: 16px;
+  color: #1976d2;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wscp-preview-notice-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Responsive para previsualización */
+@media (max-width: 768px) {
+  .wscp-preview-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+  
+  .wscp-preview-actions {
+    justify-content: center;
+  }
+  
+  .wscp-preview-iframe {
+    height: 500px;
+  }
+  
+  .wscp-preview-notice {
+    margin: 12px;
+    font-size: 12px;
+  }
+}
+
+/* Estados de la previsualización */
+.wscp-preview-container.wscp-preview-loading .wscp-preview-iframe {
+  display: none;
+}
+
+.wscp-preview-container.wscp-preview-loaded .wscp-preview-loading {
+  display: none;
+}
+
+.wscp-preview-container.wscp-preview-error .wscp-preview-iframe,
+.wscp-preview-container.wscp-preview-error .wscp-preview-loading {
+  display: none;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.wscp-hidden {
+  display: none !important;
+}

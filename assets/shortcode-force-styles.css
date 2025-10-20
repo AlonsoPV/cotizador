@@ -1,0 +1,327 @@
+/* ===== FORZAR ESTILOS MODERNOS - ALTA ESPECIFICIDAD ===== */
+/* Este archivo fuerza la aplicación de estilos modernos con máxima especificidad */
+
+/* Contenedor principal */
+.wscp-shortcode-container.wscp-theme-modern {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  padding: 24px !important;
+  margin: 20px 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Tabs de categorías */
+.wscp-shortcode-container .wscp-category-tabs {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 24px !important;
+}
+
+.wscp-shortcode-container .wscp-category-tab {
+  background: white !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 12px !important;
+  font-weight: bold !important;
+  padding: 12px 24px !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  font-size: 16px !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+.wscp-shortcode-container .wscp-category-tab:hover {
+  background: #dbeafe !important;
+  color: #2563eb !important;
+}
+
+.wscp-shortcode-container .wscp-category-tab.is-active {
+  background: #2563eb !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+/* Tabla de items */
+.wscp-shortcode-container .wscp-items-table {
+  border-collapse: separate !important;
+  border-spacing: 0 8px !important;
+  width: 100% !important;
+  background: transparent !important;
+  margin-bottom: 16px !important;
+}
+
+.wscp-shortcode-container .wscp-items-table th {
+  background: transparent !important;
+  padding: 16px 24px !important;
+  font-weight: bold !important;
+  color: #0f172a !important;
+  font-size: 16px !important;
+  border: none !important;
+  text-align: left !important;
+}
+
+.wscp-shortcode-container .wscp-items-table tbody tr {
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+.wscp-shortcode-container .wscp-items-table tbody tr:nth-child(even) {
+  background: #f8fafc !important;
+}
+
+.wscp-shortcode-container .wscp-items-table tbody tr:hover {
+  background: #dbeafe !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.wscp-shortcode-container .wscp-items-table td {
+  padding: 16px 24px !important;
+  border: none !important;
+  vertical-align: middle !important;
+  height: 60px !important;
+  border-radius: 12px !important;
+}
+
+/* Inputs en la tabla */
+.wscp-shortcode-container .wscp-items-table input {
+  width: 100% !important;
+  height: 40px !important;
+  padding: 8px 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  color: #0f172a !important;
+  background: white !important;
+  box-sizing: border-box !important;
+}
+
+.wscp-shortcode-container .wscp-items-table input:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Totales en la tabla */
+.wscp-shortcode-container .wscp-items-table .js-total {
+  color: #2563eb !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+}
+
+/* Botones de acción */
+.wscp-shortcode-container .wscp-action-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 12px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  transition: all 0.2s ease !important;
+  margin-left: 8px !important;
+}
+
+.wscp-shortcode-container .js-remove-item,
+.wscp-shortcode-container .js-save-variable {
+  background: #2563eb !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+.wscp-shortcode-container .js-remove-item:hover,
+.wscp-shortcode-container .js-save-variable:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Botón "Agregar ítem" */
+.wscp-shortcode-container .wscp-btn {
+  padding: 8px 24px !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 12px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+  margin-top: 16px !important;
+}
+
+.wscp-shortcode-container .wscp-btn-primary {
+  background: #2563eb !important;
+  color: white !important;
+  border-color: #2563eb !important;
+}
+
+.wscp-shortcode-container .wscp-btn-primary:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Variables guardadas */
+.wscp-shortcode-container .wscp-saved-variables {
+  background: white !important;
+  border: 2px solid #059669 !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  margin: 24px 0 !important;
+  position: relative !important;
+  width: 100% !important;
+}
+
+.wscp-shortcode-container .wscp-saved-variables::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: #059669 !important;
+  border-radius: 6px 0 0 6px !important;
+}
+
+.wscp-shortcode-container .wscp-saved-variables h3 {
+  margin: 0 0 16px 0 !important;
+  color: #0f172a !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.wscp-shortcode-container .wscp-saved-variables h3::before {
+  content: '💾' !important;
+  font-size: 18px !important;
+}
+
+.wscp-shortcode-container .wscp-variable-tags {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-bottom: 16px !important;
+}
+
+.wscp-shortcode-container .wscp-variable-tag {
+  background: white !important;
+  color: #475569 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.wscp-shortcode-container .wscp-variable-tag::before {
+  content: '📋' !important;
+  font-size: 16px !important;
+}
+
+.wscp-shortcode-container .wscp-variable-tag:hover {
+  background: #dbeafe !important;
+  color: #2563eb !important;
+  border-color: #2563eb !important;
+  transform: translateX(4px) !important;
+}
+
+/* Sidebar */
+.wscp-shortcode-container .wscp-calc-sidebar {
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  padding: 24px !important;
+  margin-top: 24px !important;
+}
+
+.wscp-shortcode-container .wscp-params h3,
+.wscp-shortcode-container .wscp-totals h3 {
+  margin: 0 0 16px 0 !important;
+  color: #0f172a !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+}
+
+.wscp-shortcode-container .wscp-param-group {
+  margin-bottom: 16px !important;
+}
+
+.wscp-shortcode-container .wscp-param-group label {
+  display: block !important;
+  margin-bottom: 4px !important;
+  color: #475569 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+.wscp-shortcode-container .wscp-param-group input,
+.wscp-shortcode-container .wscp-param-group select {
+  width: 100% !important;
+  padding: 8px 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  color: #0f172a !important;
+  background: white !important;
+  box-sizing: border-box !important;
+}
+
+.wscp-shortcode-container .wscp-totals-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.wscp-shortcode-container .wscp-total-item {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 8px 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.wscp-shortcode-container .wscp-total-item:last-child {
+  border-bottom: none !important;
+}
+
+.wscp-shortcode-container .wscp-total-item span:first-child {
+  color: #475569 !important;
+  font-size: 14px !important;
+}
+
+.wscp-shortcode-container .wscp-total-item span:last-child {
+  color: #0f172a !important;
+  font-weight: bold !important;
+  font-size: 14px !important;
+}
+
+.wscp-shortcode-container .wscp-total-final {
+  background: #f1f5f9 !important;
+  border-radius: 8px !important;
+  padding: 12px !important;
+  margin-top: 8px !important;
+}
+
+.wscp-shortcode-container .wscp-total-final span:last-child {
+  color: #2563eb !important;
+  font-size: 16px !important;
+}
